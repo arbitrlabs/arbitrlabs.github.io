@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arbitr Labs | Browser Media Tools, Format Specs &amp; StorageBites</title>
+    <meta name="description" content="Client-side WebWorker utilities for Google Photos Takeout archives and SHA-256 duplicate photo detection, camera storage calculators, and StorageBites encrypted cloud storage." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://arbitrlabs.github.io/" />
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #0f1115; color: #e6e8ec; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 52px 22px 80px; }
+      header { margin-bottom: 36px; }
+      h1 { font-size: 1.8rem; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 8px; color: #fff; }
+      .lead { margin: 0; color: #b5bcc6; font-size: 1.02rem; }
+      h2 { font-size: 1.08rem; font-weight: 600; margin: 38px 0 14px; color: #fff; border-bottom: 1px solid #232730; padding-bottom: 7px; }
+      p, li { color: #c5cbd3; }
+      a { color: #66b8ff; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .item { background: #151821; border: 1px solid #242936; border-radius: 8px; padding: 16px 18px; margin: 12px 0; }
+      .item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+      .badge { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #95a0b0; background: #1d2230; border: 1px solid #2c3344; border-radius: 4px; padding: 2px 7px; }
+      .desc { font-size: 0.92rem; color: #aab2bf; margin: 8px 0 0; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: #1b202c; padding: 1px 5px; border-radius: 4px; color: #dce2ec; }
+      table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 0.92rem; }
+      th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #232730; vertical-align: top; }
+      th { color: #fff; font-weight: 600; background: #151821; }
+      footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid #232730; font-size: 0.85rem; color: #87909f; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Arbitr Labs</h1>
+        <p class="lead">Engineering notes, local WebWorker media utilities, and encrypted cloud storage built by Arbitr Labs LLC.</p>
+      </header>
+
+      <h2>Client-Side Browser Utilities (Zero File Uploads)</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <strong><a href="https://storagebites.com/google-photos-takeout-helper">Google Photos Takeout Helper</a></strong>
+          <span class="badge">WebWorker &middot; DecompressionStream &middot; File System Access API</span>
+        </div>
+        <p class="desc">Indexes central directories across multi-part Google Takeout <code>.zip</code> exports (up to 50 GB per archive) locally on your device. Pairs truncated 51-character <code>.json</code> sidecars with their photos and videos across split zip boundaries, flags unmatched files in a downloadable CSV, and extracts clean files into a local folder in Chrome or Edge without sending bytes over the network.</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <strong><a href="https://storagebites.com/duplicate-photo-finder">Local Duplicate Photo Finder</a></strong>
+          <span class="badge">WebWorker &middot; WebCrypto SHA-256 &middot; up to 200,000 files</span>
+        </div>
+        <p class="desc">Groups files by exact byte length, compares boundary samples, and confirms byte-identical duplicate photos and videos on-device with WebCrypto <code>SHA-256</code>. Runs inside a network-isolated worker bundle with subresource integrity and strict Content-Security-Policy.</p>
+      </div>
+
+      <h2>Storage &amp; Cost Reference Tables</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Scope &amp; Data Sources</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://storagebites.com/how-many-photos">Photo Storage Capacity Calculator</a></td>
+            <td>Counts per decimal gigabyte (8 GB to 2 TB) using verified Apple iPhone 24 MP HEIF (3 MB), 48 MP HEIF Max (5 MB), 48 MP ProRAW (75 MB), and Canon EOS R50 24 MP JPEG (8.7 MB) / RAW (27 MB) sizes.</td>
+          </tr>
+          <tr>
+            <td><a href="https://storagebites.com/video-storage-calculator">Video Storage Calculator</a></td>
+            <td>Recording hours from 8 GB to 2 TB across 1080p30 (60 MB/min), 4K30 (170 MB/min), and 4K60 (400 MB/min) bitrates.</td>
+          </tr>
+          <tr>
+            <td><a href="https://storagebites.com/cloud-storage-price-comparison">US Cloud Storage Plan-Gap Comparison</a></td>
+            <td>Verified December 2026 US monthly plan prices from 100 GB to 2 TB across iCloud+, Google One, Microsoft OneDrive, Dropbox Plus, and StorageBites.</td>
+          </tr>
+          <tr>
+            <td><a href="https://storagebites.com/git-lfs">Git LFS Metered Cost Reference</a></td>
+            <td>GiB-to-GB storage and CI clone bandwidth billing across GitHub (<code>$0.07/GiB-mo</code> + <code>$0.0875/GiB</code> transfer), Bitbucket, GitLab, and Azure Repos.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Open Specifications &amp; Crates</h2>
+      <ul>
+        <li><a href="https://github.com/arbitrlabs/google-takeout-sidecar-spec">google-takeout-sidecar-spec</a>: deterministic pairing rules for 51-character truncated Google Takeout JSON sidecars, duplicate <code>(n)</code> suffixes, and localized <code>-edited</code> files.</li>
+        <li><a href="https://github.com/arbitrlabs/photo-storage-calc">photo-storage-calc</a>: zero-dependency <code>#![no_std]</code> Rust crate for decimal-GB camera photo and video capacity math.</li>
+        <li><a href="https://github.com/arbitrlabs/storagebites-security-notes">storagebites-security-notes</a>: technical notes on browser AES-GCM encryption, server-wrapped key recovery, and 50 MB upload-only drop links.</li>
+      </ul>
+
+      <h2>StorageBites</h2>
+      <div class="item">
+        <div class="item-head">
+          <strong><a href="https://storagebites.com/">storagebites.com</a></strong>
+          <span class="badge">100 GB ($1/mo) to 1 TB ($5/mo)</span>
+        </div>
+        <p class="desc">Personal cloud storage sized for mid-range photo, video, and document libraries in five monthly steps: 100 GB ($1/mo), 250 GB ($2/mo), 500 GB ($3/mo), 750 GB ($4/mo), and 1 TB ($5/mo), plus flat-rate <a href="https://storagebites.com/solutions/small-business-vault">small-business archiving</a>. Files are encrypted in the browser with AES-GCM before upload. Includes a 30-day, 5 GB trial with no card required.</p>
+      </div>
+
+      <footer>Arbitr Labs LLC &middot; <a href="https://github.com/arbitrlabs">github.com/arbitrlabs</a> &middot; <a href="https://storagebites.com/pricing">Pricing</a></footer>
+    </main>
+  </body>
+</html>
